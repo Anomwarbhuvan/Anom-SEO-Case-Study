@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>nOps SEO Case Study</title>
+  <meta name="description" content="How a surgical Quick Win Sprint on 45 existing pages took nOps from 3 to 12 SQLs per quarter in 3 months. Zero new content created." />
+  <meta property="og:title" content="nOps SEO Case Study" />
+  <meta property="og:description" content="300% QoQ growth in SQLs. Zero new pages. Just smart optimization of 45 existing pages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #F2EFE7;
+      --bg2:      #EAE6DB;
+      --bg3:      #E2DDD2;
+      --card:     #FFFFFF;
+      --card2:    #F8F5F0;
+      --primary:  #8B004A;
+      --primary-l: rgba(139,0,74,0.08);
+      --primary-m: rgba(139,0,74,0.18);
+      --accent:   #C4006A;
+      --green:    #16a34a;
+      --fg:       #1a0810;
+      --fg2:      #5a3040;
+      --fg3:      #8a6070;
+      --border:   rgba(139,0,74,0.1);
+      --border-h: rgba(139,0,74,0.28);
+      --shadow:   rgba(139,0,74,0.07);
+      --pad:      clamp(1.5rem, 6vw, 5rem);
+      --rad:      14px;
+      --rad-sm:   8px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body  { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--fg); line-height: 1.6; overflow-x: hidden; }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg2); }
+    ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 99px; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      backdrop-filter: blur(20px) saturate(160%);
+      background: rgba(242,239,231,0.9);
+      border-bottom: 1px solid var(--border);
+      padding: 0 var(--pad);
+      height: 58px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-left  { font-weight: 800; font-size: 0.95rem; letter-spacing: -0.02em; color: var(--fg); }
+    .nav-left span { color: var(--primary); }
+    .nav-right { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg3); }
+
+    /* ── UNIVERSAL SECTION ── broad layout ── */
+    .s { padding: 5rem var(--pad); }
+    .divider { height: 1px; background: var(--border); margin: 0 var(--pad); opacity: 0.5; }
+
+    /* ── LABELS ── */
+    .eyebrow { display: inline-block; font-size: 0.67rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--primary); margin-bottom: 0.75rem; }
+    .eyebrow-accent { color: var(--accent); }
+    h2.st    { font-size: clamp(1.8rem, 4.2vw, 2.4rem); font-weight: 800; letter-spacing: -0.02em; color: var(--fg); line-height: 1.15; }
+    .sub     { margin-top: 0.5rem; color: var(--fg2); font-size: 0.95rem; line-height: 1.7; }
+
+    /* ── ANIMATIONS ── */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.on { opacity: 1; transform: none; }
+    .d1 { transition-delay: .10s; }
+    .d2 { transition-delay: .15s; }
+    .d3 { transition-delay: .20s; }
+    .d4 { transition-delay: .25s; }
+
+    /* ── CARD ── */
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--rad); transition: border-color .3s, transform .3s, box-shadow .3s; }
+    .card:hover { border-color: var(--border-h); transform: translateY(-2px); box-shadow: 0 10px 30px var(--shadow); }
+
+    /* ══════════════════════════
+       HERO
+    ══════════════════════════ */
+    #hero {
+      padding: 9rem var(--pad) 7rem;
+      background: linear-gradient(140deg, #F2EFE7 0%, #EDE8DC 55%, #F0EAE2 100%);
+      position: relative; overflow: hidden;
+    }
+    .blob { position: absolute; pointer-events: none; border-radius: 50%; filter: blur(100px); opacity: .12; }
+    .blob-1 { width: 680px; height: 680px; background: var(--primary); top: -200px; right: -150px; animation: drift 13s ease-in-out infinite alternate; }
+    .blob-2 { width: 480px; height: 480px; background: var(--accent);  bottom: -120px; left: -80px; animation: drift 17s ease-in-out infinite alternate-reverse; }
+    @keyframes drift { to { transform: translate(30px,20px) scale(1.04); } }
+
+    .hero-inner { position: relative; z-index: 2; max-width: 900px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--primary-l); border: 1px solid var(--primary-m);
+      border-radius: 99px; padding: .35rem 1rem;
+      font-size: .67rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--primary); margin-bottom: 2rem;
+    }
+    .badge-dot { width: 6px; height: 6px; background: var(--primary); border-radius: 50%; animation: blink 2s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(.7)} }
+
+    h1.hero-h {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 900; letter-spacing: -0.035em; line-height: 1.05;
+      color: var(--fg); margin-bottom: 1.5rem;
+    }
+    h1.hero-h .p { color: var(--primary); }
+    h1.hero-h .a { color: var(--accent); }
+
+    .hero-sub { font-size: clamp(1rem, 2vw, 1.1rem); color: var(--fg2); max-width: 620px; line-height: 1.7; margin-bottom: 3rem; }
+
+    .hero-stats { display: flex; flex-wrap: nowrap; gap: .75rem; width: 100%; }
+    @media (max-width: 860px) { .hero-stats { flex-wrap: wrap; } }
+    .hstat {
+      flex: 1 1 auto;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--rad-sm); padding: 1rem 1.25rem;
+      display: flex; flex-direction: column; gap: .15rem;
+      box-shadow: 0 4px 14px var(--shadow);
+    }
+    .hstat-v { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.04em; color: var(--primary); }
+    .hstat-v.a { color: var(--accent); }
+    .hstat-v.g { color: var(--green); }
+    .hstat-l { font-size: .66rem; font-weight: 600; color: var(--fg2); text-transform: uppercase; letter-spacing: .05em; }
+
+    /* ══════════════════════════
+       SITUATION
+    ══════════════════════════ */
+    .ctx-box { padding: 2rem; background: var(--primary-l); border: 1px solid var(--primary-m); border-radius: var(--rad); margin-top: 2rem; max-width: 800px; }
+    .ctx-box p { color: var(--fg2); line-height: 1.8; font-size: .95rem; }
+    .ctx-box p + p { margin-top: .65rem; }
+    .ctx-box strong { color: var(--fg); }
+
+    .sit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.25rem; margin-top: 2rem; }
+    .sit-card { padding: 1.5rem; }
+    .sit-lbl { font-size: .64rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--fg3); margin-bottom: .3rem; }
+    .sit-val { font-size: 1.1rem; font-weight: 800; color: var(--fg); margin-bottom: .2rem; }
+    .sit-desc { font-size: .83rem; color: var(--fg2); line-height: 1.6; }
+
+    /* ══════════════════════════
+       TIMELINE
+    ══════════════════════════ */
+    .tl-track { position: relative; padding-left: 2.5rem; margin-top: 2.5rem; }
+    .tl-track::before { content:''; position:absolute; left:9px; top:0; bottom:0; width:2px; background:linear-gradient(180deg,var(--primary),transparent); }
+    .tl-item { position: relative; margin-bottom: 2.25rem; max-width: 800px; }
+    .tl-dot { position:absolute; left:-2.1rem; top:4px; width:18px; height:18px; border-radius:50%; background:var(--bg); border:2px solid var(--primary); display:flex; align-items:center; justify-content:center; }
+    .tl-dot::after { content:''; width:6px; height:6px; border-radius:50%; background:var(--primary); }
+    .tl-date  { font-size:.67rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--primary); margin-bottom:.3rem; }
+    .tl-title { font-size:1.05rem; font-weight:700; color:var(--fg); margin-bottom:.4rem; }
+    .tl-body  { font-size:.875rem; color:var(--fg2); line-height:1.75; }
+    .tag { display:inline-block; margin-top:.5rem; font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; padding:.2rem .65rem; border-radius:99px; background:var(--primary-l); color:var(--primary); border:1px solid var(--primary-m); }
+    .tag.ok { background:rgba(22,163,74,.08); color:var(--green); border-color:rgba(22,163,74,.2); }
+
+    /* ══════════════════════════
+       STRATEGY
+    ══════════════════════════ */
+    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1.25rem; margin-top: 2rem; }
+    .pillar { padding: 1.75rem; }
+    .pnum { font-size:.64rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--primary); margin-bottom:.6rem; display:flex; align-items:center; gap:.5rem; }
+    .pnum::after { content:''; flex:1; height:1px; background:var(--border); }
+    .pillar h3 { font-size:1rem; font-weight:700; color:var(--fg); margin-bottom:.6rem; line-height:1.35; }
+    .pillar ul { list-style:none; display:flex; flex-direction:column; gap:.45rem; margin-top:.75rem; }
+    .pillar li { font-size:.83rem; color:var(--fg2); padding-left:1.1rem; position:relative; line-height:1.6; }
+    .pillar li::before { content:'→'; position:absolute; left:0; color:var(--primary); font-weight:700; }
+
+    /* ══════════════════════════
+       RESULTS
+    ══════════════════════════ */
+    .res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: 1rem; margin-top: 2rem; }
+    .res-card { padding: 1.4rem; }
+    .res-ico { font-size:1.2rem; margin-bottom:.3rem; }
+    .res-v   { font-size:1.6rem; font-weight:900; letter-spacing:-0.04em; color:var(--primary); }
+    .res-v.a { color:var(--accent); }
+    .res-v.g { color:var(--green); }
+    .res-l   { font-size:.78rem; font-weight:600; color:var(--fg); margin-top:.15rem; line-height:1.3; }
+    .res-s   { font-size:.7rem; color:var(--fg3); margin-top:.1rem; }
+
+    .tbl-wrap { margin-top: 2.5rem; overflow-x: auto; border-radius: var(--rad); border: 1px solid var(--border); }
+    table { width:100%; border-collapse:collapse; background:var(--card); }
+    thead tr { border-bottom:1px solid var(--border); background:var(--card2); }
+    thead th { padding:.8rem 1.2rem; text-align:left; font-size:.67rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--fg3); }
+    tbody tr { border-bottom:1px solid rgba(139,0,74,.05); transition:background .2s; }
+    tbody tr:last-child { border-bottom:none; }
+    tbody tr:hover { background:var(--primary-l); }
+    td { padding:.8rem 1.2rem; font-size:.875rem; color:var(--fg2); }
+    td:first-child { color:var(--fg); font-weight:500; }
+    .bb { display:inline-block; padding:.18rem .6rem; border-radius:6px; font-size:.73rem; font-weight:700; background:var(--bg2); color:var(--fg3); }
+    .ba { display:inline-block; padding:.18rem .6rem; border-radius:6px; font-size:.73rem; font-weight:700; background:rgba(22,163,74,.1); color:var(--green); }
+    .bap{ display:inline-block; padding:.18rem .6rem; border-radius:6px; font-size:.73rem; font-weight:700; background:var(--primary-l); color:var(--primary); }
+
+    /* ══════════════════════════
+       LOOKER STUDIO
+    ══════════════════════════ */
+    .charts3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 1.25rem; margin-top: 2rem; }
+    .ch-card { padding: 1rem; }
+    .ch-lbl  { font-size:.66rem; font-weight:700; text-transform:uppercase; letter-spacing:.1em; color:var(--fg3); margin-bottom:.7rem; }
+    .ch-card img { width: 100%; height: 220px; object-fit: contain; background: var(--bg2); border-radius: 8px; }
+
+    /* ══════════════════════════
+       WALL OF LOVE
+    ══════════════════════════ */
+    .love-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 1.25rem; margin-top: 2rem; }
+    .love-col { display: flex; flex-direction: column; gap: 1.25rem; }
+    .love-item { border-radius: var(--rad); overflow: hidden; border: 1px solid var(--border); background: var(--card); }
+    .love-item img { width:100%; display:block; }
+
+    /* ══════════════════════════
+       RETENTION & FOOTER
+    ══════════════════════════ */
+    .ret-wrap { padding: 0 var(--pad) 4rem; }
+    .ret-inner { padding: 2rem; background: var(--primary-l); border: 1px solid var(--primary-m); border-radius: var(--rad); display: flex; gap: 1.25rem; }
+    .ret-ico { font-size:1.9rem; }
+    .ret-text h4 { font-size:.95rem; font-weight:700; color:var(--fg); margin-bottom:.35rem; }
+    .ret-text p  { font-size:.86rem; color:var(--fg2); line-height: 1.75; }
+
+    footer { border-top:1px solid var(--border); padding:1.75rem var(--pad); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem; }
+    .ft-brand { font-weight:700; font-size:.85rem; color:var(--fg); }
+    .ft-note  { font-size:.73rem; color:var(--fg3); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">nOps <span>Case Study</span></div>
+  <div class="nav-right">Quick Win Sprint · 2025</div>
+</nav>
+
+<section id="hero" class="s">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="hero-inner">
+    <div class="badge reveal">
+      <span class="badge-dot"></span>
+      SEO Case Study &nbsp;·&nbsp; Cloud Cost Optimization &nbsp;·&nbsp; Quick Win Sprint
+    </div>
+    <h1 class="hero-h reveal d1">
+      How We Grew<br>
+      <span class="p">nOps' SQLs by 300%</span><br>
+      <span class="a">Without a Single New Page</span>
+    </h1>
+    <p class="hero-sub reveal d2">
+      A 3-month Quick Win Sprint on 45 existing pages that transformed a stagnant organic channel into a high-intent, lead-generating machine.
+    </p>
+    <div class="hero-stats reveal d3">
+      <div class="hstat">
+        <span class="hstat-v a">+400%</span>
+        <span class="hstat-l">Leads Growth</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-v g">3 SQLs</span>
+        <span class="hstat-l">SQL Conversions</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-v">+86%</span>
+        <span class="hstat-l">Top 1-3 Ranking</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-v a">45</span>
+        <span class="hstat-l">Pages Optimized</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-v">1.9M</span>
+        <span class="hstat-l">Impressions</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="s" id="situation">
+  <div class="reveal"><span class="eyebrow">The Situation</span></div>
+  <h2 class="st reveal">Where nOps Was When We Started</h2>
+  <p class="sub reveal">A strong product. A solid content base. But organic search was failing to deliver pipeline.</p>
+  
+  <div class="ctx-box reveal d1">
+    <p>nOps is a cloud cost optimization and FinOps platform operating in a competitive SaaS niche. Their website had substantial content already published, but those pages were underperforming.</p>
+    <p>Rankings sat in the 11-30 range for many target keywords, and CTRs were low for pages that had already climbed to page one.</p>
+    <p>The brief was precise: <strong>generate demos and MQLs by improving rankings and CTR, without building new content from scratch.</strong></p>
+  </div>
+
+  <div class="sit-grid">
+    <div class="card sit-card reveal">
+      <div class="sit-lbl">Starting Baseline</div>
+      <div class="sit-val">3 Leads / Q</div>
+      <div class="sit-desc">Inbound leads stagnant. Organic channel wasn't driving pipeline.</div>
+    </div>
+    <div class="card sit-card reveal d1">
+      <div class="sit-lbl">Ranking Barrier</div>
+      <div class="sit-val">Avg. Pos 11-30</div>
+      <div class="sit-desc">Target pages stuck on page 2. Missing top-of-SERP clicks.</div>
+    </div>
+    <div class="card sit-card reveal d2">
+      <div class="sit-lbl">Primary Rule</div>
+      <div class="sit-val">0 New Pages</div>
+      <div class="sit-desc">No bandwidth for new content. Optimization was the only path.</div>
+    </div>
+    <div class="card sit-card reveal d3">
+      <div class="sit-lbl">Launch Date</div>
+      <div class="sit-val">Mar 19, 2025</div>
+      <div class="sit-desc">Launched 13-week sprint: 3w research + 10w execution.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="s" id="timeline">
+  <div class="reveal"><span class="eyebrow">The Journey</span></div>
+  <h2 class="st reveal">From Audit to Outcome: 13 Weeks</h2>
+
+  <div class="tl-track">
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Weeks 1-3</div>
+      <div class="tl-title">Research and Audit Phase</div>
+      <div class="tl-body">Deep product research and keyword mapping. Built a master tracking sheet for all 45 pages, assessing keyword intent, CTR, and meta structure.</div>
+      <span class="tag">Strategy Set</span>
+    </div>
+    <div class="tl-item reveal d1">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Weeks 4-7</div>
+      <div class="tl-title">Optimization Sprint + Indexing</div>
+      <div class="tl-body">Page-by-page optimizations. Manual GSC indexing pushed immediately after updates to accelerate ranking signal pickups.</div>
+      <span class="tag">Execution</span>
+    </div>
+    <div class="tl-item reveal d2">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Weeks 8-13</div>
+      <div class="tl-title">Rankings Climb. Leads Follow.</div>
+      <div class="tl-body">Top 1-3 queries doubled. Total keyword reach grew by 100%. 13 high-intent leads tracked directly to optimized pages.</div>
+      <span class="tag ok">Engagement Extended</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="s" id="strategy">
+  <div class="reveal"><span class="eyebrow">The Strategy</span></div>
+  <h2 class="st reveal">Quick Win Sprint Framework</h2>
+  <p class="sub reveal">Diagnosing every page by current performance: ranking push for page 2, CTR lift for top of page 1.</p>
+
+  <div class="pillars">
+    <div class="card pillar reveal">
+      <div class="pnum">Pillar 01</div>
+      <h3>Improve Rankings: Range 11-30</h3>
+      <ul>
+        <li>Filter pages with correct targeting but stuck on page 2.</li>
+        <li>Target 500+ impressions to confirm search demand.</li>
+        <li>KW refinement + content alignment.</li>
+      </ul>
+    </div>
+    <div class="card pillar reveal d1">
+      <div class="pnum">Pillar 02</div>
+      <h3>Improve CTR: Range 4-10</h3>
+      <ul>
+        <li>Validated relevance, just missing the "click hook".</li>
+        <li>Meta titles + FAQs + emotional hooks.</li>
+        <li>Marginal top-3 gain = massive traffic lift.</li>
+      </ul>
+    </div>
+    <div class="card pillar reveal d2">
+      <div class="pnum">Execution</div>
+      <h3>Tracking + Internal Links</h3>
+      <ul>
+        <li>Manual indexing push for every update.</li>
+        <li>Link Opportunity Explorer for equity flow.</li>
+        <li>Weekly performance reviews.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="s" id="results">
+  <div class="reveal"><span class="eyebrow">The Results</span></div>
+  <h2 class="st reveal">What We Actually Moved</h2>
+  <p class="sub reveal">Every metric tracked directly to the sprint pages. No cherry-picking.</p>
+
+  <div class="res-grid">
+    <div class="card res-card reveal">
+      <div class="res-ico">📊</div>
+      <div class="res-v a">+400%</div>
+      <div class="res-l">Leads Growth</div>
+      <div class="res-s">3 to 12 inbound leads</div>
+    </div>
+    <div class="card res-card reveal d1">
+      <div class="res-ico">⚡</div>
+      <div class="res-v g">3 SQLs</div>
+      <div class="res-l">SQL Conversions</div>
+      <div class="res-s">From zero previously</div>
+    </div>
+    <div class="card res-card reveal d2">
+      <div class="res-ico">🏆</div>
+      <div class="res-v">+86%</div>
+      <div class="res-l">Top 1-3 Queries</div>
+      <div class="res-s">1,122 to 2,089 queries</div>
+    </div>
+    <div class="card res-card reveal d3">
+      <div class="res-ico">📈</div>
+      <div class="res-v">+53%</div>
+      <div class="res-l">Top 4-10 Queries</div>
+      <div class="res-s">2,612 to 4,009 queries</div>
+    </div>
+    <div class="card res-card reveal">
+      <div class="res-ico">🔍</div>
+      <div class="res-v a">30.3K</div>
+      <div class="res-l">Total Keywords</div>
+      <div class="res-s">100% growth in reach</div>
+    </div>
+    <div class="card res-card reveal d1">
+      <div class="res-ico">👁</div>
+      <div class="res-v">1.9M</div>
+      <div class="res-l">Impressions</div>
+      <div class="res-s">971K to 1.9M monthly</div>
+    </div>
+    <div class="card res-card reveal d2">
+      <div class="res-ico">🖱</div>
+      <div class="res-v">2.9K</div>
+      <div class="res-l">URL Clicks</div>
+      <div class="res-s">2.5K to 2.9K monthly</div>
+    </div>
+    <div class="card res-card reveal d3">
+      <div class="res-ico">📄</div>
+      <div class="res-v a">45</div>
+      <div class="res-l">Pages Optimized</div>
+      <div class="res-s">Zero new pages created</div>
+    </div>
+  </div>
+
+  <div class="tbl-wrap reveal d1">
+    <table>
+      <thead>
+        <tr><th>Metric</th><th>Before</th><th>After</th><th>Change</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Leads per Quarter</td><td><span class="bb">3</span></td><td><span class="ba">12</span></td><td><span class="ba">+400%</span></td></tr>
+        <tr><td>SQLs (Converted)</td><td><span class="bb">0</span></td><td><span class="ba">3</span></td><td><span class="ba">Revenue</span></td></tr>
+        <tr><td>Top 1-3 Queries</td><td><span class="bb">1,122</span></td><td><span class="bap">2,089</span></td><td><span class="ba">+86%</span></td></tr>
+        <tr><td>Monthly Impressions</td><td><span class="bb">971.8K</span></td><td><span class="bap">1.9M</span></td><td><span class="ba">+95%</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="s" id="looker">
+  <div class="reveal"><span class="eyebrow">Data Verification</span></div>
+  <h2 class="st reveal">Looker Studio Reports</h2>
+  <p class="sub reveal">Direct dashboard tracking from April to July 2025.</p>
+
+  <div class="charts3">
+    <div class="card ch-card reveal">
+      <div class="ch-lbl">URL Clicks (Apr-Jul)</div>
+      <img src="assets/chart-clicks.png" alt="Clicks Growth" loading="lazy" />
+    </div>
+    <div class="card ch-card reveal d1">
+      <div class="ch-lbl">Impressions (Apr-Jul)</div>
+      <img src="assets/chart-impressions.png" alt="Impressions Growth" loading="lazy" />
+    </div>
+    <div class="card ch-card reveal d2">
+      <div class="ch-lbl">Keywords Ranking (Apr-Jul)</div>
+      <img src="assets/chart-queries.png" alt="Query Growth" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="s" id="wall-of-love">
+  <div class="reveal"><span class="eyebrow eyebrow-accent">Wall of Love</span></div>
+  <h2 class="st reveal">What People Are Saying</h2>
+  <p class="sub reveal">Real recognition from teammates and the client, straight from Slack.</p>
+
+  <div class="love-grid">
+    <div class="love-col">
+      <div class="love-item reveal">
+        <img src="assets/slack-feedback-2.png" alt="Feedback 1" />
+      </div>
+      <div class="love-item reveal d1">
+        <img src="assets/slack-feedback-1.png" alt="Feedback 2" />
+      </div>
+    </div>
+    <div class="love-col">
+      <div class="love-item reveal d1">
+        <img src="assets/slack-feedback-3.png" alt="Feedback 3" />
+      </div>
+      <div class="love-item reveal d2">
+        <img src="assets/slack-feedback-4.png" alt="Feedback 4" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ret-wrap">
+  <div class="ret-inner reveal">
+    <div class="ret-ico">🔄</div>
+    <div class="ret-text">
+      <h4>Sprint Extended: Still Working Together</h4>
+      <p>The performance earned a two-sprint extension. 13 leads were directly tracked to the sprint pages, with 3 converting into high-quality SQLs. The system works.</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="ft-brand">nOps SEO Case Study <span style="color:var(--fg3);font-weight:400">· @Anom</span></div>
+  <div class="ft-note">Quick Win Sprint · 2025</div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); }),
+    { threshold: 0.07, rootMargin: '0px 0px -36px 0px' }
+  );
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+  function countUp(el, end, suffix='', prefix='') {
+    const dur = 1600, t0 = performance.now();
+    const isFloat = end !== Math.floor(end);
+    (function tick(now) {
+      const p = Math.min((now - t0) / dur, 1);
+      const e = 1 - Math.pow(1 - p, 3);
+      const v = isFloat ? (e * end).toFixed(1) : Math.floor(e * end);
+      el.textContent = prefix + Number(v).toLocaleString() + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
+  }
+
+  const sObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      sObs.unobserve(entry.target);
+      const stats = entry.target.querySelectorAll('.hstat-v');
+      stats.forEach(el => {
+        const t = el.textContent.trim();
+        if (t === '+400%')  countUp(el, 400, '%', '+');
+        else if (t === '+86%')   countUp(el, 86, '%', '+');
+        else if (t === '45')     countUp(el, 45);
+        else if (t === '1.9M')   countUp(el, 1.9, 'M');
+      });
+    });
+  }, { threshold: 0.5 });
+
+  const hs = document.querySelector('.hero-stats');
+  if (hs) sObs.observe(hs);
+</script>
+</body>
+</html>
